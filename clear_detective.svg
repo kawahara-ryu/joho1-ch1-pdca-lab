@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <pattern id="vicDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2.2" fill="#1E1B4B" opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="400" rx="22" fill="#FEF3C7"/>
+  <polygon points="400,200 0,0 160,0" fill="#FDBA74" opacity="0.7"/>
+  <polygon points="400,200 310,0 490,0" fill="#A7F3D0" opacity="0.65"/>
+  <polygon points="400,200 640,0 800,0" fill="#FDBA74" opacity="0.7"/>
+  <polygon points="400,200 800,200 800,400" fill="#FDE68A"/>
+  <polygon points="400,200 0,200 0,400" fill="#FDE68A"/>
+  <rect width="800" height="400" rx="22" fill="url(#vicDots)"/>
+
+  <!-- Flying Sticky Notes & Confetti -->
+  <rect x="78" y="66" width="38" height="30" rx="4" fill="#FEF08A" stroke="#1E1B4B" stroke-width="3" transform="rotate(-16 97 81)"/>
+  <rect x="680" y="72" width="38" height="30" rx="4" fill="#A7F3D0" stroke="#1E1B4B" stroke-width="3" transform="rotate(14 699 87)"/>
+  <circle cx="170" cy="118" r="9" fill="#EA580C" stroke="#1E1B4B" stroke-width="2.5"/>
+  <circle cx="628" cy="124" r="9" fill="#7C3AED" stroke="#1E1B4B" stroke-width="2.5"/>
+
+  <!-- Wooden Takoyaki Boat Tray (舟皿) -->
+  <path d="M160,262 L640,262 L584,344 L216,344 Z" fill="#FDE68A" stroke="#1E1B4B" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M196,282 L604,282 L566,332 L234,332 Z" fill="#F59E0B" opacity="0.35"/>
+
+  <!-- Takoyaki Detective lounging proudly on boat with Gold Crown -->
+  <g transform="translate(274, 96)">
+    <circle cx="126" cy="150" r="88" fill="#F59E0B" stroke="#1E1B4B" stroke-width="6"/>
+    <path d="M44,122 C54,76 88,62 126,62 C164,62 198,76 208,122 C194,132 178,116 164,128 C148,140 134,120 120,130 C104,140 88,120 74,130 C60,138 50,126 44,122 Z"
+          fill="#7C2D12" stroke="#1E1B4B" stroke-width="4.5"/>
+    <path d="M62,102 Q88,88 114,104 T188,102" fill="none" stroke="#FEF9C3" stroke-width="7.5" stroke-linecap="round"/>
+    <!-- Gold Crown -->
+    <polygon points="86,66 96,28 126,50 156,28 166,66" fill="#FACC15" stroke="#1E1B4B" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Deadpan eyes -->
+    <circle cx="92" cy="156" r="19" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="5"/>
+    <circle cx="87" cy="158" r="4" fill="#1E1B4B"/>
+    <circle cx="160" cy="156" r="19" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="5"/>
+    <circle cx="165" cy="154" r="4" fill="#1E1B4B"/>
+    <path d="M108,186 Q126,194 144,186" fill="none" stroke="#1E1B4B" stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="121" y="188" width="10" height="11" rx="2.5" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="3.5"/>
+    <!-- Gold Medal -->
+    <circle cx="126" cy="222" r="24" fill="#FACC15" stroke="#1E1B4B" stroke-width="4.5"/>
+    <text x="126" y="227" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="13" fill="#1E1B4B">名探偵</text>
+  </g>
+
+  <!-- Victory Banner -->
+  <g transform="translate(148, 22)">
+    <rect x="0" y="0" width="504" height="50" rx="16" fill="#312E81" stroke="#1E1B4B" stroke-width="5"/>
+    <text x="252" y="33" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="21" fill="#FACC15">🏆 問題解決・PDCA探偵マスター認定タコ！</text>
+  </g>
+</svg>
+

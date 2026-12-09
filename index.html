@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>たこ焼き探偵のPDCA問題解決ラボ（高校情報I 第1章 p.24〜p.31 体験型）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@500;700;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./lego-base.css">
+    <link rel="stylesheet" href="./lego-suite.css">
+    <link rel="stylesheet" href="./style.css?v=tako_tantr_2.0">
+</head>
+<body>
+    <!-- タントアール風 ポップ探偵アーケードヘッダー -->
+    <header class="det-header">
+        <div class="det-brand">
+            <img src="./avatar_tako.svg" alt="たこ焼き探偵" class="hdr-avatar">
+            <div class="brand-text">
+                <span class="brand-sub">DETECTIVE MINI-GAME ARCADE // 高校「情報I」第1章 (p.24〜p.31)</span>
+                <span class="brand-main">たこ焼き探偵のPDCA問題解決ラボ</span>
+            </div>
+        </div>
+        <div class="hdr-actions">
+            <button type="button" id="btn-suite-mock" class="btn-hdr btn-tora">📋 共通テスト演習</button>
+            <button type="button" id="btn-suite-hub" class="btn-hdr btn-tora">🔥 特訓＆推し</button>
+            <button type="button" id="btn-tora" class="btn-hdr btn-tora">📘 虎の巻</button>
+            <button type="button" id="btn-bgm" class="btn-hdr btn-audio" aria-pressed="false">🎵 BGM: OFF</button>
+            <button type="button" id="btn-se" class="btn-hdr btn-audio is-on" aria-pressed="true">🔊 SE: ON</button>
+            <button type="button" id="btn-home" class="btn-hdr btn-home">🏠 表紙</button>
+        </div>
+    </header>
+
+    <!-- タントアール風 探偵すごろく追跡ボード＆スコアHUD -->
+    <div class="tanto-chase-bar" id="tanto-chase-board">
+        <div class="tanto-chase-inner">
+            <div class="tanto-stat-pill">
+                <span class="t-lbl">SCORE</span>
+                <strong class="t-val" id="tanto-score-val">000000</strong>
+            </div>
+            <div class="tanto-board-track" aria-label="怪盗追跡すごろく">
+                <div class="board-step active" id="chase-step-0"><span>🏠</span><small>START</small></div>
+                <div class="board-step" id="chase-step-1"><span>🔄</span><small>1.ブレスト</small></div>
+                <div class="board-step" id="chase-step-2"><span>🗂️</span><small>2.KJ法</small></div>
+                <div class="board-step" id="chase-step-3"><span>🌳</span><small>3.MECE</small></div>
+                <div class="board-step" id="chase-step-4"><span>📅</span><small>4.ガント</small></div>
+                <div class="board-step boss-step" id="chase-step-5"><span>🍆</span><small>怪盗確保!</small></div>
+            </div>
+            <div class="tanto-stat-pill pill-life">
+                <span class="t-lbl">CLEAR</span>
+                <strong class="t-val" id="tanto-clear-val">0 / 5</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5ミニゲーム選択ナビ -->
+    <nav class="stage-nav" aria-label="ミニゲーム選択">
+        <div class="nav-track">
+            <button type="button" class="nav-pill" id="nav-1" onclick="jumpToStage(1)">
+                <span class="nav-num">GAME 1</span>
+                <span class="nav-lbl">🔄 PDCA＆ブレスト</span>
+            </button>
+            <button type="button" class="nav-pill" id="nav-2" onclick="jumpToStage(2)">
+                <span class="nav-num">GAME 2</span>
+                <span class="nav-lbl">🗂️ KJ法＆一次情報</span>
+            </button>
+            <button type="button" class="nav-pill" id="nav-3" onclick="jumpToStage(3)">
+                <span class="nav-num">GAME 3</span>
+                <span class="nav-lbl">🌳 MECE＆マイニング</span>
+            </button>
+            <button type="button" class="nav-pill" id="nav-4" onclick="jumpToStage(4)">
+                <span class="nav-num">GAME 4</span>
+                <span class="nav-lbl">📅 ガント＆3種評価</span>
+            </button>
+            <button type="button" class="nav-pill" id="nav-5" onclick="jumpToStage(5)">
+                <span class="nav-num">FINAL CHASE</span>
+                <span class="nav-lbl">🎓 昇進試験 8問</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- タントアール名物 デカい「クリア！／ざんねん！」ハンコ -->
+    <div id="tanto-stamp" class="tanto-stamp" aria-live="polite"></div>
+
+    <main class="det-main">
+        <!-- 画面0: タイトル -->
+        <section id="screen-title" class="screen active">
+            <div class="title-card pop-board-card">
+                <div class="tanto-marquee">
+                    <span class="tm-red">★ 探偵ミニゲーム大会 ★</span>
+                    <span class="tm-blue">TAKO-R: PDCA CHASE!</span>
+                    <span class="tm-orange">第1章 p.24〜p.31</span>
+                </div>
+                <div class="hero-frame">
+                    <img src="./hero_detective.svg" alt="たこ焼き探偵とちくわ助手となすび図書館長" class="hero-img">
+                </div>
+                <h1 class="title-heading">たこ焼き探偵のPDCA問題解決ラボ</h1>
+                <p class="title-lead">
+                    <strong>PDCA・PPDAC・ブレスト4原則・KJ法・MECE・テキストマイニング・トレードオフ・ガントチャート・3種評価</strong>をポップな探偵ミニゲームで連続クリアし、図書館ピンチ事件を解決せよ！
+                </p>
+                <div class="mutter-strip">
+                    <img src="./avatar_tako.svg" alt="たこ焼き探偵" class="mutter-icon">
+                    <p><strong>タコヤキ・ホームズ：</strong>「逃げた怪盗ギャップをすごろくで追うタコ…アツアツのうちに全ミニゲーム終わらせて昼寝したいタコ…」</p>
+                </div>
+                <div class="title-cta">
+                    <button type="button" id="btn-start-game" class="btn-primary guide-glow" onclick="startDetective()">🎲 捜査ミニゲーム開始タコ！</button>
+                    <button type="button" class="btn-outline" onclick="openToraModal(0)">📘 まずは虎の巻を見る</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAME 1 (LAB 1): PDCA/PPDAC ＆ ブレーンストーミング4原則 -->
+        <section id="screen-stage1" class="screen">
+            <div class="stage-card pop-board-card">
+                <div class="stage-head">
+                    <span class="stage-tag">MINI-GAME 1 / 5 // p.24〜p.25</span>
+                    <h2>🔄 ブレーンストーミング4原則 ＆ PDCA・PPDAC会議室</h2>
+                    <p>下の<strong>2つのミニゲーム（STEP 1 ＆ STEP 2）</strong>をクリアしてすごろくを1マス進めよう！</p>
+                </div>
+
+                <div class="mission-bar">
+                    <div class="mission-pill" id="l1-m1">
+                        <span class="m-icon">⬜</span>
+                        <span><strong>CLEAR条件 ①：</strong>ブレスト4原則の具体例を正しい原則スロットへ仕分け鑑定！</span>
+                    </div>
+                    <div class="mission-pill" id="l1-m2">
+                        <span class="m-icon">⬜</span>
+                        <span><strong>CLEAR条件 ②：</strong>PDCA・PPDACサイクルの2問チェックに正解！ (<span id="l1-q-score">0</span> / 2)</span>
+                    </div>
+                </div>
+
+                <div class="lab-box">
+                    <div class="step-ribbon">STEP 1：上の発言カードをタップ → 下の正しい原則スロットへ仕分けよう！</div>
+                    <div class="sort-pool" id="l1-parts-pool"></div>
+                    <div class="sort-slots" id="l1-slots-grid"></div>
+                    <div class="step-action-row">
+                        <button type="button" id="l1-verify-btn" class="btn-action" onclick="verifyLab1Sort()" disabled>💮 4原則の仕分けを判定！</button>
+                    </div>
+                    <div id="l1-sort-fb" class="inline-fb"></div>
+                </div>
+
+                <div class="lab-box">
+                    <div class="step-ribbon ribbon-indigo">STEP 2：PDCA と PPDAC の違いを切り替えて2問チェック！（全2問）</div>
+                    <div class="cycle-demo-box">
+                        <div class="toggle-btns">
+                            <button type="button" id="btn-cyc-pdca" class="demo-chip active" onclick="showCycleDemo('pdca')">🔄 PDCAサイクル</button>
+                            <button type="button" id="btn-cyc-ppdac" class="demo-chip" onclick="showCycleDemo('ppdac')">📊 PPDACサイクル</button>
+                            <button type="button" id="btn-cyc-gap" class="demo-chip" onclick="showCycleDemo('gap')">⚖️ 「問題」とフィードバック</button>
+                        </div>
+                        <div id="l1-cycle-desc" class="demo-desc">
+                            <strong>PDCAサイクル：</strong><code>Plan（計画）→ Do（実行）→ Check（評価）→ Act（改善）</code>を繰り返して問題解決する基本手法！
+                        </div>
+                    </div>
+                    <div class="quiz-inline-card">
+                        <div class="qi-head">
+                            <span id="l1-q-counter">チェック 1 / 2</span>
+                            <span id="l1-q-status">正解を選ぼう！</span>
+                        </div>
+                        <p id="l1-q-text" class="qi-text"></p>
+                        <div id="l1-q-opts" class="qi-opts"></div>
+                        <div id="l1-q-fb" class="inline-fb"></div>
+                        <div id="l1-q-next-row" class="step-action-row" style="display:none;">
+                            <button type="button" id="btn-l1-q-next" class="btn-action" onclick="nextLab1Quiz()">次のチェックへ ▶</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage-foot">
+                    <div id="l1-footer-msg" class="foot-msg">🎯 進捗 (0 / 2)：STEP 1（ブレスト4原則）と STEP 2（PDCA/PPDAC）をクリアしよう！</div>
+                    <button type="button" id="l1-next-btn" class="btn-success" onclick="goToStage(2)" style="display:none;">🎲 次のマスへ！（GAME 2：KJ法＆一次情報）▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAME 2 (LAB 2): 付箋KJ法ボード ＆ 一次情報／数値目標 -->
+        <section id="screen-stage2" class="screen">
+            <div class="stage-card pop-board-card">
+                <div class="stage-head">
+                    <span class="stage-tag">MINI-GAME 2 / 5 // p.26〜p.27</span>
+                    <h2>🗂️ 付箋KJ法ボード ＆ 数値目標・一次情報ラボ</h2>
+                    <p>図書館の課題を付箋6枚でグループ化（KJ法）し、フィールドワークで得る一次情報と目標設定を攻略しよう！</p>
+                </div>
+
+                <div class="mission-bar">
+                    <div class="mission-pill" id="l2-m1">
+                        <span class="m-icon">⬜</span>
+                        <span><strong>CLEAR条件 ①：</strong>ブレスト付箋6枚を正しいKJグループ3枠へ貼り分けよう！ (<span id="l2-kj-count">0</span> / 6)</span>
+                    </div>
+                    <div class="mission-pill" id="l2-m2">
+                        <span class="m-icon">⬜</span>
+                        <span><strong>CLEAR条件 ②：</strong>目標設定・一次情報の2問判定に正解！ (<span id="l2-q-score">0</span> / 2)</span>
+                    </div>
+                </div>
+
+                <div class="lab-box">
+                    <div class="step-ribbon">STEP 1：黄色の付箋をタップして選択 → 下の3つのKJグループ枠へ貼り付けよう！</div>
+                    <div class="kj-pool" id="l2-kj-pool"></div>
+                    <div class="kj-groups-grid">
+                        <div class="kj-group-box" data-group="time" onclick="placeKjNote('time')">
+                            <div class="kj-group-head">⏰ グループA：利用時間・環境</div>
+                            <div class="kj-placed-list" id="kj-placed-time"></div>
+                        </div>
+                        <div class="kj-group-box" data-group="pr" onclick="placeKjNote('pr')">
+                            <div class="kj-group-head">📣 グループB：広報・認知不足</div>
+                            <div class="kj-placed-list" id="kj-placed-pr"></div>
+                        </div>
+                        <div class="kj-group-box" data-group="habit" onclick="placeKjNote('habit')">
+                            <div class="kj-group-head">📱 グループC：読書離れ・スマホ</div>
+                            <div class="kj-placed-list" id="kj-placed-habit"></div>
+                        </div>
+                    </div>
+                    <div id="l2-kj-fb" class="inline-fb show info">💡 付箋を1枚タップして選び、あてはまるKJグループ枠をタップして分類するタコ！</div>
+                </div>
+
+                <div class="lab-box">
+                    <div class="step-ribbon ribbon-indigo">STEP 2：数値目標 ＆ フィールドワーク（一次情報）チェック（全2問）</div>
+                    <div class="quiz-inline-card">
+                        <div class="qi-head">
+                            <span id="l2-q-counter">チェック 1 / 2</span>
+                            <span id="l2-q-status">正解を選ぼう！</span>
+                        </div>
+                        <p id="l2-q-text" class="qi-text"></p>
+                        <div id="l2-q-opts" class="qi-opts"></div>
+                        <div id="l2-q-fb" class="inline-fb"></div>
+                        <div id="l2-q-next-row" class="step-action-row" style="display:none;">
+                            <button type="button" id="btn-l2-q-next" class="btn-action" onclick="nextLab2Quiz()">次のチェックへ ▶</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage-foot">
+                    <div id="l2-footer-msg" class="foot-msg">🎯 進捗 (0 / 2)：KJ法ボード（6枚分類）と2問チェックを両方クリアしよう！</div>
+                    <button type="button" id="l2-next-btn" class="btn-success" onclick="goToStage(3)" style="display:none;">🎲 次のマスへ！（GAME 3：MECE＆マイニング）▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAME 3 (LAB 3): MECE診断 ＆ インタラクティブ・テキストマイニング／トレードオフ -->
+        <section id="screen-stage3" class="screen">
+            <div class="stage-card pop-board-card">
+                <div class="stage-head">
+                    <span class="stage-tag">MINI-GAME 3 / 5 // p.28〜p.29</span>
+                    <h2>🌳 MECEロジックツリー診断 ＆ 共起マイニング決定ラボ</h2>
+                    <p>「漏れなく・重複なく（MECE）」の瞬間判定と、テキストマイニング共起マップ＆トレードオフを制覇せよ！</p>
+                </div>
+
+                <div class="mission-bar">
+                    <div class="mission-pill" id="l3-m1">
+                        <span class="m-icon">⬜</span>
+                        <span><strong>CLEAR条件 ①：</strong>図書館分析の分類案3つが「MECE」か判定！ (<span id="l3-mece-score">0</span> / 3)</span>
+                    </div>
+                    <div class="mission-pill" id="l3-m2">
+                        <span class="m-icon">⬜</span>
+                        <span><strong>CLEAR条件 ②：</strong>テキストマイニング＆トレードオフの2問チェックに正解！ (<span id="l3-q-score">0</span> / 2)</span>
+                    </div>
+                </div>
+
+                <div class="mutter-strip">
+                    <img src="./avatar_chikuwa.svg" alt="ちくわ助手" class="mutter-icon">
+                    <p><strong>ちくわワトソン：</strong>「ぼくの真ん中には穴（漏れ）があるけど、MECEの分類に漏れも重複も許されないチク！」</p>
+                </div>
+
+                <div class="lab-box">
+                    <div class="step-ribbon">STEP 1：全校生徒（1〜3年生）を分けるロジックツリー案が「MECE」か判定！（全3問）</div>
+                    <div class="mece-case-card">
+                        <div class="mece-bar">
+                            <span id="l3-mece-counter">分類案 1 / 3</span>
+                            <span>テーマ：高校の全校生徒を分析用に分類</span>
+                        </div>
+                        <div class="mece-tree-view">
+                            <div class="tree-root">🏫 全校生徒</div>
+                            <div class="tree-arrow">▼</div>
+                            <div class="tree-branches" id="l3-mece-branches"></div>
+                        </div>
+                        <div class="judge-btns">
+                            <button type="button" id="btn-mece-ok" class="btn-safe" onclick="answerMece(true)">🟢 MECEである（漏れなし・重複なし！）</button>
+                            <button type="button" id="btn-mece-ng" class="btn-danger" onclick="answerMece(false)">🔴 MECEではない（漏れ or 重複あり！）</button>
+                        </div>
+                        <div id="l3-mece-fb" class="inline-fb"></div>
+                        <div id="l3-mece-next-row" class="step-action-row" style="display:none;">
+                            <button type="button" id="btn-l3-mece-next" class="btn-action" onclick="nextMeceCase()">次の分類案を見る ▶</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lab-box">
+                    <div class="step-ribbon ribbon-indigo">STEP 2：テキストマイニング共起マップ ＆ トレードオフ比較（全2問）</div>
+                    <!-- 新機能：インタラクティブ・テキストマイニング共起ネットワーク -->
+                    <div class="tm-viz-card">
+                        <div class="tm-viz-head">🔍 タップで調査！自由記述アンケート「テキストマイニング共起マップ」（円の大きさ＝出現頻度）</div>
+                        <div class="tm-nodes-row">
+                            <button type="button" class="tm-node node-lg active" onclick="inspectMiningNode('library', this)">図書館<small>84回</small></button>
+                            <span class="tm-link-line">━━</span>
+                            <button type="button" class="tm-node node-md" onclick="inspectMiningNode('afterschool', this)">放課後<small>62回</small></button>
+                            <span class="tm-link-line">━</span>
+                            <button type="button" class="tm-node node-md" onclick="inspectMiningNode('seat', this)">自習席<small>51回</small></button>
+                            <span class="tm-link-line">┄</span>
+                            <button type="button" class="tm-node node-sm" onclick="inspectMiningNode('phone', this)">スマホ<small>38回</small></button>
+                        </div>
+                        <div id="tm-viz-desc" class="tm-viz-desc">
+                            <strong>「図書館」（84回・最大円）：</strong>「放課後」「自習席」と太い線で結ばれており、同じ回答文に一緒に書かれる（共起する）頻度が高いことが一目でわかる！
+                        </div>
+                    </div>
+
+                    <div class="tradeoff-grid">
+                        <div class="to-card">
+                            <strong>📄 全校パンフ配布</strong>
+                            <small class="to-merit">◎ 広く全員へ確実に届く</small>
+                            <small class="to-demerit">△ 印刷費と準備時間が大きい</small>
+                        </div>
+                        <div class="to-card">
+                            <strong>🖼️ 校内ポスター掲示</strong>
+                            <small class="to-merit">◎ 予算・手間が少なく済む</small>
+                            <small class="to-demerit">△ 通らない生徒に届きにくい</small>
+                        </div>
+                        <div class="to-card">
+                            <strong>⚖️ トレードオフとは</strong>
+                            <small class="to-merit">◎ メリット・デメリット表で比較</small>
+                            <small class="to-demerit">△ 一方を上げると他方が悪化</small>
+                        </div>
+                    </div>
+                    <div class="quiz-inline-card">
+                        <div class="qi-head">
+                            <span id="l3-q-counter">チェック 1 / 2</span>
+                            <span id="l3-q-status">正解を選ぼう！</span>
+                        </div>
+                        <p id="l3-q-text" class="qi-text"></p>
+                        <div id="l3-q-opts" class="qi-opts"></div>
+                        <div id="l3-q-fb" class="inline-fb"></div>
+                        <div id="l3-q-next-row" class="step-action-row" style="display:none;">
+                            <button type="button" id="btn-l3-q-next" class="btn-action" onclick="nextLab3Quiz()">次のチェックへ ▶</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage-foot">
+                    <div id="l3-footer-msg" class="foot-msg">🎯 進捗 (0 / 2)：MECE判定3問とトレードオフ・分析2問を両方クリアしよう！</div>
+                    <button type="button" id="l3-next-btn" class="btn-success" onclick="goToStage(4)" style="display:none;">🎲 次のマスへ！（GAME 4：ガント＆3種評価）▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- GAME 4 (LAB 4): ガントチャート矛盾修正 ＆ 3つの評価 -->
+        <section id="screen-stage4" class="screen">
+            <div class="stage-card pop-board-card">
+                <div class="stage-head">
+                    <span class="stage-tag">MINI-GAME 4 / 5 // p.30〜p.31</span>
+                    <h2>📅 ガントチャート工程パズル ＆ 3つの評価仕分け</h2>
+                    <p>矛盾した工程表をスライダーで直し、「自己評価・相互評価・外部評価」の違いを仕分けよう！</p>
+                </div>
+
+                <div class="mission-bar">
+                    <div class="mission-pill" id="l4-m1">
+                        <span class="m-icon">⬜</span>
+                        <span><strong>CLEAR条件 ①：</strong>スライダーで「③印刷・配布」を8〜9日開始へずらし工程の矛盾を解消！</span>
+                    </div>
+                    <div class="mission-pill" id="l4-m2">
+                        <span class="m-icon">⬜</span>
+                        <span><strong>CLEAR条件 ②：</strong>「自己・相互・外部」3種の評価事例を正しく仕分け鑑定！</span>
+                    </div>
+                </div>
+
+                <div class="lab-box">
+                    <div class="step-ribbon">STEP 1：スライダーを動かし「②パンフ作成(〜7日)」の後＆「④評価(11日〜)」の前に収めよう！</div>
+                    <div class="gantt-wrap">
+                        <div class="gantt-head-row">
+                            <span class="gantt-task-col">作業内容（縦軸）</span>
+                            <div class="gantt-days-head">
+                                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+                                <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12日</span>
+                            </div>
+                        </div>
+                        <div class="gantt-row">
+                            <span class="gantt-task-col">① 企画・合意形成</span>
+                            <div class="gantt-track"><div class="gantt-bar bar-ok" style="left:0%; width:25%;">1〜3日</div></div>
+                        </div>
+                        <div class="gantt-row">
+                            <span class="gantt-task-col">② パンフ作成</span>
+                            <div class="gantt-track"><div class="gantt-bar bar-ok" style="left:25%; width:33.33%;">4〜7日</div></div>
+                        </div>
+                        <div class="gantt-row">
+                            <span class="gantt-task-col"><strong>③ 印刷・配布（2日間）</strong></span>
+                            <div class="gantt-track"><div id="gantt-bar-print" class="gantt-bar bar-conflict" style="left:33.33%; width:16.66%;">5〜6日</div></div>
+                        </div>
+                        <div class="gantt-row">
+                            <span class="gantt-task-col">④ アンケート評価</span>
+                            <div class="gantt-track"><div class="gantt-bar bar-eval" style="left:83.33%; width:16.66%;">11〜12日</div></div>
+                        </div>
+                    </div>
+                    <div class="gantt-ctrl">
+                        <label for="l4-gantt-slider"><strong>③ 印刷・配布の開始日：</strong><span id="l4-gantt-day-lbl">5日目（5〜6日）</span></label>
+                        <input type="range" id="l4-gantt-slider" class="guide-glow" min="4" max="11" value="5" step="1" oninput="onGanttChange(this.value)">
+                    </div>
+                    <div id="l4-gantt-fb" class="inline-fb show ng">🚨 <strong>工程矛盾発生！</strong> ②パンフ作成（4〜7日）が終わる前に③印刷・配布が始まっているタコ！8日〜9日開始へずらそう！</div>
+                </div>
+
+                <div class="lab-box">
+                    <div class="step-ribbon ribbon-indigo">STEP 2：3つの評価事例カードをタップ → 正しい評価スロットへ仕分けよう！</div>
+                    <div class="sort-pool sort-3" id="l4-parts-pool"></div>
+                    <div class="sort-slots sort-3" id="l4-slots-grid"></div>
+                    <div class="step-action-row">
+                        <button type="button" id="l4-verify-btn" class="btn-action" onclick="verifyLab4Sort()" disabled>💮 3種評価の仕分けを判定！</button>
+                    </div>
+                    <div id="l4-sort-fb" class="inline-fb"></div>
+                </div>
+
+                <div class="stage-foot">
+                    <div id="l4-footer-msg" class="foot-msg">🎯 進捗 (0 / 2)：ガントチャート修正と3種評価仕分けを両方クリアしよう！</div>
+                    <button type="button" id="l4-next-btn" class="btn-success" onclick="goToStage(5)" style="display:none;">🎲 FINAL CHASE（名探偵PDCA昇進試験8問）へ ▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL CHASE (STAGE 5): 怪盗追跡8マス付き 昇進試験8問 -->
+        <section id="screen-stage5" class="screen">
+            <div class="stage-card pop-board-card">
+                <div class="stage-head">
+                    <span class="stage-tag">FINAL CHASE // 怪盗ギャップ確保・昇進試験8問</span>
+                    <h2>🎓 共通テスト実戦・名探偵PDCA 昇進試験</h2>
+                    <p id="exam-mode-desc">正解するたびにたこ焼き探偵が怪盗ギャップへ1マス接近！8問全問クリアで御用だ！（誤答のみ再挑戦OK）</p>
+                </div>
+
+                <!-- 怪盗追い詰め 8マスチェイスゲージ -->
+                <div class="exam-chase-track" id="exam-chase-track" aria-label="怪盗追跡ゲージ"></div>
+
+                <div id="exam-question-area">
+                    <div class="exam-progress-bar">
+                        <span id="exam-progress-text">第 1 問 / 全 8 問</span>
+                        <span id="exam-score-text">今回正解：0 / 8</span>
+                    </div>
+                    <div class="exam-q-card">
+                        <span class="exam-tag" id="exam-q-tag">Q1</span>
+                        <p class="exam-q-text" id="exam-q-text"></p>
+                        <div class="exam-opts-list" id="exam-q-opts"></div>
+                        <div id="exam-q-feedback" class="exam-feedback-box"></div>
+                        <div class="exam-next-row" id="exam-next-row" style="display:none;">
+                            <button type="button" id="btn-exam-next" class="btn-primary" onclick="nextExamQuestion()">次の追跡へ →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="exam-summary-area" style="display:none;">
+                    <div class="exam-summary-box">
+                        <h3 id="exam-summary-title">採点完了！</h3>
+                        <p id="exam-summary-desc"></p>
+                        <div class="exam-summary-btns" id="exam-summary-btns"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- クリア画面 -->
+        <section id="screen-clear" class="screen">
+            <div class="clear-card pop-board-card">
+                <div class="tanto-marquee">
+                    <span class="tm-red">💮 怪盗ギャップ確保！</span>
+                    <span class="tm-blue">CASE CLOSED // 100%</span>
+                    <span class="tm-orange">第1章ラスト完全制覇!</span>
+                </div>
+                <div class="clear-frame">
+                    <img src="./clear_detective.svg" alt="名探偵たこ焼きクリア" class="clear-img">
+                </div>
+                <h2 class="clear-title">名探偵PDCAマスター 認定！</h2>
+                <p class="clear-sub">第1章（p.24〜p.31）：PDCA・ブレスト・KJ法・MECE・テキストマイニング・トレードオフ・ガントチャート・3種評価を完全攻略タコ！</p>
+
+                <div class="tanto-clear-stats">
+                    <div class="tc-box"><span>TOTAL SCORE</span><strong id="clear-tanto-score">000000</strong></div>
+                    <div class="tc-box"><span>BOARD CLEAR</span><strong id="clear-tanto-board">5 / 5 マス</strong></div>
+                    <div class="tc-box"><span>DETECTIVE RANK</span><strong id="clear-tanto-rank">名探偵SSS</strong></div>
+                </div>
+
+                <div class="stamp-grid">
+                    <div class="stamp-item"><span>💮</span><strong>1. PDCA＆ブレスト</strong><small>4原則＆PPDAC</small></div>
+                    <div class="stamp-item"><span>💮</span><strong>2. KJ法＆一次情報</strong><small>付箋整理＆数値目標</small></div>
+                    <div class="stamp-item"><span>💮</span><strong>3. MECE＆分析</strong><small>漏れ重複＆マイニング</small></div>
+                    <div class="stamp-item"><span>💮</span><strong>4. ガント＆評価</strong><small>工程表＆3種評価</small></div>
+                    <div class="stamp-item"><span>💮</span><strong>5. 昇進試験 8問</strong><small id="clear-exam-stamp">全8問満点制覇！</small></div>
+                </div>
+
+                <div class="passcode-card">
+                    <div class="passcode-head">📋 Google Classroom 提出用あいことば</div>
+                    <div class="passcode-row">
+                        <span id="passcode-text">結合改善でちくわとたこ焼きを合体させてPDCAを回す探偵</span>
+                        <button type="button" class="btn-copy" onclick="copyPasscode()">📋 コピー</button>
+                    </div>
+                    <div id="copy-msg" class="copy-msg" style="display:none;">コピーしたタコ！Classroomに貼って熱々のまま昼寝するタコ！</div>
+                </div>
+
+                <div class="title-cta">
+                    <button type="button" class="btn-primary" onclick="jumpToStage(5)">🔁 昇進試験8問をもう一度解く</button>
+                    <button type="button" class="btn-outline" onclick="jumpToStage(1)">🔄 GAME 1 からハイスコア更新</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="det-footer">BGM: 魔王魂</footer>
+
+    <audio id="bgm-title" loop src="./bgm_title.mp3" preload="none"></audio>
+    <audio id="bgm-main" loop src="./bgm_main.mp3" preload="none"></audio>
+
+    <script src="./lego-ui.js"></script>
+    <script src="./lego-suite.js"></script>
+    <script src="./main.js?v=tako_tantr_2.0"></script>
+    <script src="./suite_exam.js"></script>
+</body>
+</html>

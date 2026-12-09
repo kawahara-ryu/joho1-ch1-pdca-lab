@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <rect width="240" height="240" rx="120" fill="#FED7AA"/>
+  <circle cx="120" cy="120" r="114" fill="none" stroke="#1E1B4B" stroke-width="8"/>
+  <!-- Takoyaki ball -->
+  <circle cx="120" cy="134" r="76" fill="#F59E0B" stroke="#1E1B4B" stroke-width="6"/>
+  <path d="M48,110 C56,70 86,58 120,58 C154,58 184,70 192,110 C180,120 166,104 154,114 C140,124 128,108 116,116 C102,124 90,108 78,116 C66,124 56,114 48,110 Z"
+        fill="#7C2D12" stroke="#1E1B4B" stroke-width="4.5"/>
+  <path d="M64,94 Q88,80 112,96 T174,94" fill="none" stroke="#FEF9C3" stroke-width="7" stroke-linecap="round"/>
+  <!-- Deerstalker cap -->
+  <g transform="translate(72, 22) rotate(-9)">
+    <path d="M14,42 C16,10 82,10 84,42 Z" fill="#312E81" stroke="#1E1B4B" stroke-width="4.5"/>
+    <path d="M2,42 Q32,34 96,42 Q72,50 2,42 Z" fill="#1E1B4B"/>
+    <circle cx="49" cy="12" r="5" fill="#FACC15" stroke="#1E1B4B" stroke-width="2.5"/>
+  </g>
+  <!-- Deadpan eyes -->
+  <circle cx="90" cy="142" r="18" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="4.8"/>
+  <circle cx="85" cy="144" r="3.8" fill="#1E1B4B"/>
+  <circle cx="150" cy="142" r="18" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="4.8"/>
+  <circle cx="155" cy="140" r="3.8" fill="#1E1B4B"/>
+  <path d="M104,170 Q120,178 136,170" fill="none" stroke="#1E1B4B" stroke-width="4.2" stroke-linecap="round"/>
+  <rect x="116" y="172" width="9" height="10" rx="2.5" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="3"/>
+</svg>
+

@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+  <defs>
+    <pattern id="corkDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="2" fill="#1E1B4B" opacity="0.08"/>
+    </pattern>
+  </defs>
+
+  <!-- Retro Detective Corkboard / Starburst Background -->
+  <rect width="800" height="420" rx="22" fill="#FDE68A"/>
+  <polygon points="400,210 0,0 180,0" fill="#FDBA74" opacity="0.55"/>
+  <polygon points="400,210 320,0 490,0" fill="#FEF3C7" opacity="0.7"/>
+  <polygon points="400,210 640,0 800,70" fill="#FDBA74" opacity="0.55"/>
+  <polygon points="400,210 800,240 800,420" fill="#FED7AA" opacity="0.65"/>
+  <polygon points="400,210 150,420 0,320" fill="#FED7AA" opacity="0.65"/>
+  <rect width="800" height="420" rx="22" fill="url(#corkDots)"/>
+
+  <!-- Red Detective Thread + Floating Sticky Notes (KJ Method & PDCA) -->
+  <path d="M98,74 Q220,38 380,68 T690,74" fill="none" stroke="#E11D48" stroke-width="3.5" stroke-dasharray="8,5"/>
+  <!-- Sticky Note Left (KJ) -->
+  <g transform="translate(46, 44) rotate(-8)">
+    <rect x="0" y="0" width="92" height="66" rx="6" fill="#FEF08A" stroke="#1E1B4B" stroke-width="4"/>
+    <circle cx="46" cy="10" r="5" fill="#E11D48" stroke="#1E1B4B" stroke-width="2.5"/>
+    <text x="46" y="36" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="14" fill="#1E1B4B">KJ法</text>
+    <text x="46" y="54" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="11" fill="#475569">付箋整理</text>
+  </g>
+  <!-- Sticky Note Right (PDCA) -->
+  <g transform="translate(656, 42) rotate(9)">
+    <rect x="0" y="0" width="98" height="68" rx="6" fill="#A7F3D0" stroke="#1E1B4B" stroke-width="4"/>
+    <circle cx="49" cy="10" r="5" fill="#E11D48" stroke="#1E1B4B" stroke-width="2.5"/>
+    <text x="49" y="36" text-anchor="middle" font-family="monospace" font-weight="900" font-size="15" fill="#065F46">P→D→C→A</text>
+    <text x="49" y="55" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="11" fill="#1E1B4B">問題解決!</text>
+  </g>
+
+  <!-- Ground shadow -->
+  <ellipse cx="400" cy="368" rx="315" ry="26" fill="#9A3412" opacity="0.22"/>
+
+  <!-- LEFT CHARACTER: Chikuwa Watson (Grilled fish-cake cylinder with glasses & logic tree) -->
+  <g transform="translate(88, 168)">
+    <!-- Chikuwa body -->
+    <rect x="28" y="36" width="84" height="148" rx="36" fill="#FDE68A" stroke="#1E1B4B" stroke-width="5.5"/>
+    <!-- Top hollow chikuwa hole -->
+    <ellipse cx="70" cy="48" rx="28" ry="11" fill="#FEF3C7" stroke="#1E1B4B" stroke-width="4"/>
+    <ellipse cx="70" cy="48" rx="14" ry="5.5" fill="#92400E"/>
+    <!-- Grilled brown stripe texture -->
+    <path d="M36,78 Q70,86 104,78" fill="none" stroke="#B45309" stroke-width="7" stroke-linecap="round" opacity="0.65"/>
+    <path d="M34,148 Q70,156 106,148" fill="none" stroke="#B45309" stroke-width="7" stroke-linecap="round" opacity="0.65"/>
+    <!-- Crooked round glasses + deadpan void eyes -->
+    <g transform="rotate(-5, 70, 108)">
+      <circle cx="50" cy="108" r="15" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="4.2"/>
+      <circle cx="47" cy="110" r="3.4" fill="#1E1B4B"/>
+      <circle cx="90" cy="108" r="15" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="4.2"/>
+      <circle cx="93" cy="106" r="3.4" fill="#1E1B4B"/>
+      <line x1="65" y1="108" x2="75" y2="108" stroke="#1E1B4B" stroke-width="4.2"/>
+    </g>
+    <!-- Flat mouth + red bowtie -->
+    <line x1="60" y1="132" x2="80" y2="132" stroke="#1E1B4B" stroke-width="3.8" stroke-linecap="round"/>
+    <polygon points="54,154 70,162 54,170" fill="#E11D48" stroke="#1E1B4B" stroke-width="3"/>
+    <polygon points="86,154 70,162 86,170" fill="#E11D48" stroke="#1E1B4B" stroke-width="3"/>
+    <circle cx="70" cy="162" r="5" fill="#FACC15" stroke="#1E1B4B" stroke-width="2.5"/>
+    <!-- Little stick legs -->
+    <line x1="54" y1="184" x2="50" y2="200" stroke="#1E1B4B" stroke-width="5.5" stroke-linecap="round"/>
+    <line x1="86" y1="184" x2="90" y2="200" stroke="#1E1B4B" stroke-width="5.5" stroke-linecap="round"/>
+    <!-- Sweat drop -->
+    <path d="M116,84 C116,84 126,96 120,103 C114,109 107,103 111,96 Z" fill="#38BDF8" stroke="#1E1B4B" stroke-width="3"/>
+  </g>
+
+  <!-- CENTER HERO: Takoyaki Holmes (Deadpan Detective Takoyaki) -->
+  <g transform="translate(268, 76)">
+    <!-- Stick legs -->
+    <line x1="94" y1="264" x2="84" y2="294" stroke="#1E1B4B" stroke-width="6.5" stroke-linecap="round"/>
+    <line x1="170" y1="264" x2="180" y2="294" stroke="#1E1B4B" stroke-width="6.5" stroke-linecap="round"/>
+    <!-- Plump golden Takoyaki ball -->
+    <circle cx="132" cy="176" r="102" fill="#F59E0B" stroke="#1E1B4B" stroke-width="6.5"/>
+    <!-- Glossy brown Takoyaki sauce dome -->
+    <path d="M36,144 C46,90 88,74 132,74 C176,74 218,90 228,144 C214,158 198,136 184,150 C168,166 150,140 132,152 C114,164 96,140 80,152 C64,162 48,148 36,144 Z"
+          fill="#7C2D12" stroke="#1E1B4B" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Zigzag Mayo drizzle -->
+    <path d="M56,120 Q82,102 106,122 T158,120 T208,122" fill="none" stroke="#FEF9C3" stroke-width="8" stroke-linecap="round"/>
+    <path d="M56,120 Q82,102 106,122 T158,120 T208,122" fill="none" stroke="#1E1B4B" stroke-width="2" stroke-linecap="round"/>
+    <!-- Green Aonori sprinkles -->
+    <rect x="84" y="96" width="9" height="4" rx="2" fill="#10B981" transform="rotate(20 84 96)"/>
+    <rect x="132" y="92" width="10" height="4" rx="2" fill="#10B981" transform="rotate(-18 132 92)"/>
+    <rect x="174" y="102" width="9" height="4" rx="2" fill="#10B981" transform="rotate(30 174 102)"/>
+    <rect x="108" y="132" width="9" height="4" rx="2" fill="#10B981" transform="rotate(-10 108 132)"/>
+    <rect x="160" y="134" width="9" height="4" rx="2" fill="#10B981" transform="rotate(15 160 134)"/>
+
+    <!-- Crooked Detective Deerstalker Cap -->
+    <g transform="translate(76, 16) rotate(-10)">
+      <path d="M18,52 C20,12 104,12 106,52 Z" fill="#312E81" stroke="#1E1B4B" stroke-width="5"/>
+      <line x1="62" y1="18" x2="62" y2="50" stroke="#818CF8" stroke-width="3"/>
+      <line x1="24" y1="36" x2="100" y2="36" stroke="#818CF8" stroke-width="3"/>
+      <path d="M4,52 Q36,42 120,52 Q92,62 4,52 Z" fill="#1E1B4B"/>
+      <circle cx="62" cy="14" r="6" fill="#FACC15" stroke="#1E1B4B" stroke-width="3"/>
+    </g>
+
+    <!-- DEADPAN VOID EYES (huge sclera + tiny unfocused pupils!) -->
+    <circle cx="94" cy="186" r="21" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="5"/>
+    <circle cx="88" cy="188" r="4.2" fill="#1E1B4B"/>
+    <circle cx="170" cy="186" r="21" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="5"/>
+    <circle cx="176" cy="184" r="4.2" fill="#1E1B4B"/>
+
+    <!-- Deadpan wavy mouth + 1 protruding tooth -->
+    <path d="M112,218 Q132,226 152,218" fill="none" stroke="#1E1B4B" stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="127" y="220" width="11" height="12" rx="3" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="3.5"/>
+
+    <!-- Sweat drop -->
+    <path d="M214,158 C214,158 228,176 220,186 C212,194 202,186 207,176 Z" fill="#38BDF8" stroke="#1E1B4B" stroke-width="3.5"/>
+
+    <!-- Giant Detective Magnifying Glass held on right -->
+    <g transform="translate(194, 174) rotate(14)">
+      <line x1="48" y1="68" x2="72" y2="118" stroke="#78350F" stroke-width="14" stroke-linecap="round"/>
+      <line x1="48" y1="68" x2="72" y2="118" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="34" cy="34" r="36" fill="#E0F2FE" stroke="#1E1B4B" stroke-width="6"/>
+      <circle cx="34" cy="34" r="28" fill="#BAE6FD" opacity="0.65"/>
+      <text x="34" y="40" text-anchor="middle" font-family="monospace" font-weight="900" font-size="16" fill="#1E1B4B">PDCA</text>
+    </g>
+  </g>
+
+  <!-- RIGHT CHARACTER: Nasubi Librarian (Eggplant with library book) -->
+  <g transform="translate(576, 176)">
+    <!-- Eggplant body -->
+    <path d="M84,32 C112,32 136,102 132,148 C128,178 106,192 80,192 C50,192 26,174 28,142 C30,98 56,32 84,32 Z"
+          fill="#7C3AED" stroke="#1E1B4B" stroke-width="5.5"/>
+    <!-- Green Eggplant Calyx Hat -->
+    <path d="M52,50 Q84,18 114,50 L102,64 L84,52 L66,64 Z" fill="#10B981" stroke="#1E1B4B" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M84,26 L90,10" stroke="#10B981" stroke-width="7" stroke-linecap="round"/>
+    <path d="M84,26 L90,10" stroke="#1E1B4B" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Deadpan eyes -->
+    <circle cx="62" cy="108" r="14" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="4.2"/>
+    <circle cx="64" cy="109" r="3.4" fill="#1E1B4B"/>
+    <circle cx="102" cy="108" r="14" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="4.2"/>
+    <circle cx="100" cy="107" r="3.4" fill="#1E1B4B"/>
+    <path d="M74,132 Q82,126 90,132" fill="none" stroke="#1E1B4B" stroke-width="3.8" stroke-linecap="round"/>
+    <!-- Little book held -->
+    <g transform="translate(106, 118) rotate(8)">
+      <rect x="0" y="0" width="44" height="54" rx="6" fill="#0D9488" stroke="#1E1B4B" stroke-width="4"/>
+      <line x1="10" y1="4" x2="10" y2="50" stroke="#FFFFFF" stroke-width="3"/>
+      <text x="27" y="31" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="11" fill="#FFFFFF">図書</text>
+    </g>
+    <!-- Little legs -->
+    <line x1="64" y1="190" x2="60" y2="204" stroke="#1E1B4B" stroke-width="5.5" stroke-linecap="round"/>
+    <line x1="96" y1="190" x2="100" y2="204" stroke="#1E1B4B" stroke-width="5.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Speech Bubble -->
+  <g transform="translate(226, 28)">
+    <rect x="0" y="0" width="248" height="42" rx="14" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="4"/>
+    <polygon points="122,42 138,56 146,42" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="120" y="36" width="30" height="8" fill="#FFFFFF"/>
+    <text x="124" y="26" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="13.5" fill="#1E1B4B">アツアツのうちにPDCA回すタコ…</text>
+  </g>
+</svg>
+
