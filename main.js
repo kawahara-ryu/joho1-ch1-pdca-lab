@@ -1260,6 +1260,109 @@ function startExam(retryOnly = false) {
     renderExamQ();
 }
 
+function buildExamVisual(qIdx) {
+    if (qIdx === 0) {
+        return `<svg viewBox="0 0 540 100" role="img" aria-label="PDCAサイクルとフィードバック図">
+            <rect x="16" y="18" width="102" height="44" rx="8" fill="#1E3A8A" stroke="#38BDF8" stroke-width="1.8"/>
+            <text x="67" y="38" font-size="12" font-weight="900" fill="#FFF" text-anchor="middle">P (計画)</text><text x="67" y="53" font-size="9.5" fill="#BAE6FD" text-anchor="middle">Plan</text>
+            <line x1="118" y1="40" x2="146" y2="40" stroke="#FACC15" stroke-width="2.5"/><polygon points="144,35 154,40 144,45" fill="#FACC15"/>
+            <rect x="154" y="18" width="102" height="44" rx="8" fill="#064E3B" stroke="#22C55E" stroke-width="1.8"/>
+            <text x="205" y="38" font-size="12" font-weight="900" fill="#86EFAC" text-anchor="middle">D (実行)</text><text x="205" y="53" font-size="9.5" fill="#CBD5E1" text-anchor="middle">Do</text>
+            <line x1="256" y1="40" x2="284" y2="40" stroke="#FACC15" stroke-width="2.5"/><polygon points="282,35 292,40 282,45" fill="#FACC15"/>
+            <rect x="292" y="18" width="102" height="44" rx="8" fill="#713F12" stroke="#FACC15" stroke-width="2"/>
+            <text x="343" y="38" font-size="12" font-weight="900" fill="#FEF08A" text-anchor="middle">C ( ? )</text><text x="343" y="53" font-size="9.5" fill="#FDE68A" text-anchor="middle">Check</text>
+            <line x1="394" y1="40" x2="422" y2="40" stroke="#FACC15" stroke-width="2.5"/><polygon points="420,35 430,40 420,45" fill="#FACC15"/>
+            <rect x="430" y="18" width="96" height="44" rx="8" fill="#4A044E" stroke="#F472B6" stroke-width="1.8"/>
+            <text x="478" y="38" font-size="12" font-weight="900" fill="#F9A8D4" text-anchor="middle">A (改善)</text><text x="478" y="53" font-size="9.5" fill="#E2E8F0" text-anchor="middle">Act</text>
+            <path d="M 478 62 L 478 82 L 67 82 L 67 66" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 3"/>
+            <polygon points="62,69 67,60 72,69" fill="#38BDF8"/>
+            <text x="272" y="95" font-size="10.5" font-weight="800" fill="#7DD3FC" text-anchor="middle">評価結果を前段階へ戻す＝フィードバック</text>
+        </svg>`;
+    }
+    if (qIdx === 1) {
+        return `<svg viewBox="0 0 540 88" role="img" aria-label="PPDACサイクル5段階図">
+            <text x="14" y="18" font-size="11" font-weight="900" fill="#BAE6FD">PPDAC 5段階の循環（データ駆動の問題解決）</text>
+            <rect x="12" y="28" width="88" height="44" rx="7" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/><text x="56" y="48" font-size="12" font-weight="900" fill="#7DD3FC" text-anchor="middle">①</text><text x="56" y="64" font-size="10" fill="#E2E8F0" text-anchor="middle">問題</text>
+            <text x="108" y="54" font-size="12" fill="#FACC15" text-anchor="middle">→</text>
+            <rect x="116" y="28" width="88" height="44" rx="7" fill="#1E293B" stroke="#22C55E" stroke-width="1.6"/><text x="160" y="48" font-size="12" font-weight="900" fill="#86EFAC" text-anchor="middle">②</text><text x="160" y="64" font-size="10" fill="#E2E8F0" text-anchor="middle">計画</text>
+            <text x="212" y="54" font-size="12" fill="#FACC15" text-anchor="middle">→</text>
+            <rect x="220" y="28" width="88" height="44" rx="7" fill="#1E293B" stroke="#FACC15" stroke-width="1.6"/><text x="264" y="48" font-size="12" font-weight="900" fill="#FEF08A" text-anchor="middle">③</text><text x="264" y="64" font-size="10" fill="#E2E8F0" text-anchor="middle">データ</text>
+            <text x="316" y="54" font-size="12" fill="#FACC15" text-anchor="middle">→</text>
+            <rect x="324" y="28" width="88" height="44" rx="7" fill="#1E293B" stroke="#F472B6" stroke-width="1.6"/><text x="368" y="48" font-size="12" font-weight="900" fill="#F9A8D4" text-anchor="middle">④</text><text x="368" y="64" font-size="10" fill="#E2E8F0" text-anchor="middle">分析</text>
+            <text x="420" y="54" font-size="12" fill="#FACC15" text-anchor="middle">→</text>
+            <rect x="428" y="28" width="98" height="44" rx="7" fill="#1E293B" stroke="#A78BFA" stroke-width="1.6"/><text x="477" y="48" font-size="12" font-weight="900" fill="#DDD6FE" text-anchor="middle">⑤</text><text x="477" y="64" font-size="10" fill="#E2E8F0" text-anchor="middle">結論</text>
+        </svg>`;
+    }
+    if (qIdx === 2) {
+        return `<svg viewBox="0 0 540 82" role="img" aria-label="ブレーンストーミング4原則カード図">
+            <rect x="12" y="14" width="122" height="54" rx="8" fill="#1E293B" stroke="#FACC15" stroke-width="1.6"/><text x="73" y="38" font-size="12" font-weight="900" fill="#FEF08A" text-anchor="middle">① 批判厳禁</text><text x="73" y="55" font-size="9.5" fill="#CBD5E1" text-anchor="middle">否定せず受け止める</text>
+            <rect x="143" y="14" width="122" height="54" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/><text x="204" y="38" font-size="12" font-weight="900" fill="#7DD3FC" text-anchor="middle">② 自由奔放</text><text x="204" y="55" font-size="9.5" fill="#CBD5E1" text-anchor="middle">奇抜な発想も歓迎</text>
+            <rect x="274" y="14" width="122" height="54" rx="8" fill="#1E293B" stroke="#22C55E" stroke-width="1.6"/><text x="335" y="38" font-size="12" font-weight="900" fill="#86EFAC" text-anchor="middle">③ 質より量</text><text x="335" y="55" font-size="9.5" fill="#CBD5E1" text-anchor="middle">たくさん案を出す</text>
+            <rect x="405" y="14" width="123" height="54" rx="8" fill="#1E293B" stroke="#F472B6" stroke-width="1.6"/><text x="466" y="38" font-size="12" font-weight="900" fill="#F9A8D4" text-anchor="middle">④ 結合改善</text><text x="466" y="55" font-size="9.5" fill="#CBD5E1" text-anchor="middle">案同士を合体進化</text>
+        </svg>`;
+    }
+    if (qIdx === 3) {
+        return `<svg viewBox="0 0 540 100" role="img" aria-label="KJ法による付箋グループ化図">
+            <rect x="14" y="14" width="180" height="72" rx="8" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+            <text x="104" y="30" font-size="10.5" font-weight="900" fill="#CBD5E1" text-anchor="middle">バラバラの意見付箋</text>
+            <rect x="28" y="38" width="44" height="18" fill="#FDE047" rx="2"/><rect x="82" y="46" width="44" height="18" fill="#F9A8D4" rx="2"/>
+            <rect x="134" y="36" width="44" height="18" fill="#7DD3FC" rx="2"/><rect x="42" y="62" width="44" height="18" fill="#86EFAC" rx="2"/>
+            <line x1="200" y1="50" x2="238" y2="50" stroke="#FACC15" stroke-width="3"/><polygon points="236,44 246,50 236,56" fill="#FACC15"/>
+            <rect x="250" y="14" width="276" height="72" rx="8" fill="#0A145A" stroke="#FACC15" stroke-width="1.8"/>
+            <text x="388" y="30" font-size="10.5" font-weight="900" fill="#FEF08A" text-anchor="middle">グループ化・見出し付け（KJ法）</text>
+            <rect x="266" y="38" width="110" height="38" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-width="1.4"/><text x="321" y="61" font-size="10" font-weight="800" fill="#7DD3FC" text-anchor="middle">設備グループ</text>
+            <rect x="394" y="38" width="114" height="38" rx="6" fill="#1E293B" stroke="#F472B6" stroke-width="1.4"/><text x="451" y="61" font-size="10" font-weight="800" fill="#F9A8D4" text-anchor="middle">時間・運営群</text>
+        </svg>`;
+    }
+    if (qIdx === 4) {
+        return `<svg viewBox="0 0 540 94" role="img" aria-label="一次情報と二次情報の比較図">
+            <rect x="14" y="14" width="246" height="66" rx="8" fill="#1E293B" stroke="#22C55E" stroke-width="1.8"/>
+            <text x="137" y="38" font-size="12" font-weight="900" fill="#86EFAC" text-anchor="middle">現地で直接観察・聞き取り</text>
+            <text x="137" y="60" font-size="10.5" fill="#E2E8F0" text-anchor="middle">自分で集めた生データ → [ ? 情報 ]</text>
+            <rect x="280" y="14" width="246" height="66" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.8"/>
+            <text x="403" y="38" font-size="12" font-weight="900" fill="#7DD3FC" text-anchor="middle">書籍・Webの既存統計記事</text>
+            <text x="403" y="60" font-size="10.5" fill="#E2E8F0" text-anchor="middle">他者が整理した資料 → [ ? 情報 ]</text>
+        </svg>`;
+    }
+    if (qIdx === 5) {
+        return `<svg viewBox="0 0 540 110" role="img" aria-label="テキストマイニング共起ネットワーク図">
+            <text x="14" y="18" font-size="11" font-weight="900" fill="#BAE6FD">共起ネットワーク図の例（自由記述アンケート分析）</text>
+            <line x1="150" y1="62" x2="256" y2="54" stroke="#94A3B8" stroke-width="3"/>
+            <line x1="256" y1="54" x2="368" y2="42" stroke="#94A3B8" stroke-width="2"/>
+            <line x1="256" y1="54" x2="342" y2="82" stroke="#94A3B8" stroke-width="2"/>
+            <circle cx="150" cy="62" r="24" fill="#1D4ED8" stroke="#38BDF8" stroke-width="2"/><text x="150" y="66" font-size="11" font-weight="900" fill="#FFF" text-anchor="middle">開館</text>
+            <circle cx="256" cy="54" r="30" fill="#7E22CE" stroke="#F472B6" stroke-width="2"/><text x="256" y="58" font-size="11" font-weight="900" fill="#FFF" text-anchor="middle">放課後</text>
+            <circle cx="368" cy="42" r="18" fill="#0F766E" stroke="#22C55E" stroke-width="2"/><text x="368" y="46" font-size="10" font-weight="900" fill="#FFF" text-anchor="middle">延長</text>
+            <circle cx="342" cy="82" r="16" fill="#B45309" stroke="#FACC15" stroke-width="2"/><text x="342" y="86" font-size="10" font-weight="900" fill="#FFF" text-anchor="middle">自習</text>
+            <text x="456" y="54" font-size="10" fill="#FDE68A" text-anchor="middle">円の大＝？</text>
+            <text x="456" y="72" font-size="10" fill="#CBD5E1" text-anchor="middle">線＝同時出現</text>
+        </svg>`;
+    }
+    if (qIdx === 6) {
+        return `<svg viewBox="0 0 540 100" role="img" aria-label="MECE整理とトレードオフ天秤図">
+            <rect x="14" y="12" width="246" height="76" rx="8" fill="#1E293B" stroke="#22C55E" stroke-width="1.8"/>
+            <text x="137" y="30" font-size="11" font-weight="900" fill="#86EFAC" text-anchor="middle">MECE のイメージ</text>
+            <rect x="40" y="40" width="90" height="34" rx="5" fill="#064E3B" stroke="#22C55E"/><text x="85" y="61" font-size="10" font-weight="800" fill="#FFF" text-anchor="middle">区分A</text>
+            <rect x="140" y="40" width="90" height="34" rx="5" fill="#1E3A8A" stroke="#38BDF8"/><text x="185" y="61" font-size="10" font-weight="800" fill="#FFF" text-anchor="middle">区分B</text>
+            <rect x="280" y="12" width="246" height="76" rx="8" fill="#1E293B" stroke="#F472B6" stroke-width="1.8"/>
+            <text x="403" y="30" font-size="11" font-weight="900" fill="#F9A8D4" text-anchor="middle">トレードオフの関係</text>
+            <line x1="330" y1="62" x2="476" y2="46" stroke="#FACC15" stroke-width="3"/>
+            <polygon points="403,56 391,78 415,78" fill="#64748B"/>
+            <text x="342" y="53" font-size="10" font-weight="800" fill="#86EFAC" text-anchor="middle">品質UP</text>
+            <text x="462" y="39" font-size="10" font-weight="800" fill="#FCA5A5" text-anchor="middle">費用増</text>
+        </svg>`;
+    }
+    return `<svg viewBox="0 0 540 108" role="img" aria-label="ガントチャート工程管理表の見本図">
+        <text x="14" y="18" font-size="11" font-weight="900" fill="#BAE6FD">ガントチャート見本（縦軸：作業 / 横軸：日程）</text>
+        <line x1="90" y1="26" x2="90" y2="96" stroke="#64748B" stroke-width="1.5"/>
+        <line x1="90" y1="96" x2="516" y2="96" stroke="#64748B" stroke-width="1.5"/>
+        <text x="82" y="44" font-size="10.5" fill="#E2E8F0" text-anchor="end">調査</text><rect x="98" y="32" width="120" height="16" rx="4" fill="#38BDF8"/>
+        <text x="82" y="66" font-size="10.5" fill="#E2E8F0" text-anchor="end">試作</text><rect x="200" y="54" width="170" height="16" rx="4" fill="#FACC15"/>
+        <text x="82" y="88" font-size="10.5" fill="#E2E8F0" text-anchor="end">評価</text><rect x="360" y="76" width="130" height="16" rx="4" fill="#22C55E"/>
+        <text x="140" y="106" font-size="9.5" fill="#94A3B8" text-anchor="middle">1週目</text><text x="275" y="106" font-size="9.5" fill="#94A3B8" text-anchor="middle">2週目</text><text x="415" y="106" font-size="9.5" fill="#94A3B8" text-anchor="middle">3週目</text>
+    </svg>`;
+}
+
 function renderExamQ() {
     const qIdx = examState.queue[examState.pos];
     const q = EXAM_QUESTIONS[qIdx];
@@ -1279,6 +1382,16 @@ function renderExamQ() {
     if (scoreEl) scoreEl.textContent = `今回正解：${examState.correctInRun} / ${examState.queue.length}`;
     if (tagEl) tagEl.textContent = `Q${qIdx + 1}：${q.tag}`;
     if (textEl) textEl.textContent = q.text;
+    if (textEl && textEl.parentNode) {
+        let visEl = document.getElementById('exam-q-visual');
+        if (!visEl) {
+            visEl = document.createElement('div');
+            visEl.id = 'exam-q-visual';
+            visEl.className = 'exam-q-visual';
+            textEl.insertAdjacentElement('afterend', visEl);
+        }
+        visEl.innerHTML = buildExamVisual(qIdx);
+    }
     if (fbEl) { fbEl.className = 'exam-feedback-box'; fbEl.innerHTML = ''; }
     if (nextRow) nextRow.style.display = 'none';
     if (!optsEl) return;
